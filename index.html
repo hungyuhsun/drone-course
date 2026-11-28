@@ -493,7 +493,7 @@
           <div class="hw-meta-grid">
             <div class="form-group">
               <label for="hw-group">組別編號 (1–7 組，必填)</label>
-              <input type="text" id="hw-group" name="group_id" inputmode="numeric" pattern="[1-8]" maxlength="1" required aria-describedby="hw-group-hint" />
+              <input type="text" id="hw-group" name="group_id" inputmode="numeric" pattern="[1-7]" maxlength="1" required aria-describedby="hw-group-hint" />
               <span id="hw-group-hint" class="field-hint">請輸入數字 1 至 7（對應無人機 #01–#07）</span>
             </div>
 
@@ -522,6 +522,7 @@
         <div class="hw-actions">
           <button type="submit" id="hw-submit-btn" class="btn btn-primary">產生並儲存本週作業單</button>
           <button type="button" id="hw-copy-btn" class="btn btn-secondary">📋 複製作業內容</button>
+          <button type="button" id="hw-download-btn" class="btn btn-secondary">📥 下載 .md 報告</button>
           <button type="button" id="hw-print-btn" class="btn btn-secondary">🖨️ 列印 / 存成 PDF</button>
         </div>
         <p id="hw-status" class="hw-status" aria-live="polite"></p>
@@ -632,7 +633,8 @@
         <button type="button" id="print-cards-btn" class="btn btn-secondary">🖨️ 列印安全圖卡</button>
       </div>
 
-      <h3 class="section-heading">一、 高頻安全與補電口令</h3>
+      <h3 class="section-heading">一、 高頻安全與補電口令（點擊 🔊 可語音朗讀）</h3>
+      <p id="tts-status" class="field-hint" aria-live="polite">點擊任一語言旁的 🔊 按鈕即可使用瀏覽器朗讀發音；括號內為簡易羅馬拼音提示。</p>
       <div class="table-scroll">
         <table class="data-table" id="safety-table">
           <thead>
@@ -648,51 +650,59 @@
           <tbody>
             <tr>
               <td><strong>🛑 緊急停止</strong></td>
-              <td>停！全部退後！</td>
-              <td>STOP! Step back!</td>
-              <td class="col-vi">Dừng lại! Lùi ra!</td>
-              <td class="col-id">Berhenti! Mundur!</td>
-              <td class="col-my">ရပ်ပါ! နောက်ဆုတ်!</td>
+              <td>停！全部退後！ <button type="button" class="speak-btn" data-lang="zh-TW" data-speech="停！全部退後！" aria-label="朗讀中文：停！全部退後！">🔊</button></td>
+              <td>STOP! Step back! <button type="button" class="speak-btn" data-lang="en-US" data-speech="Stop! Step back!" aria-label="Read English: Stop! Step back!">🔊</button></td>
+              <td class="col-vi">Dừng lại! Lùi ra! <button type="button" class="speak-btn" data-lang="vi-VN" data-speech="Dừng lại! Lùi ra!" aria-label="朗讀越南語">🔊</button><span class="pronunciation">(zừng lai! lui za!)</span></td>
+              <td class="col-id">Berhenti! Mundur! <button type="button" class="speak-btn" data-lang="id-ID" data-speech="Berhenti! Mundur!" aria-label="朗讀印尼語">🔊</button><span class="pronunciation">(ber-hen-ti! mun-dur!)</span></td>
+              <td class="col-my">ရပ်ပါ! နောက်ဆုတ်! <button type="button" class="speak-btn" data-lang="my-MM" data-speech="ရပ်ပါ! နောက်ဆုတ်!" aria-label="朗讀緬甸語">🔊</button><span class="pronunciation">(yat-ba! nauk-hsok!)</span></td>
             </tr>
             <tr>
               <td><strong>🟢 確認淨空</strong></td>
-              <td>周圍淨空！</td>
-              <td>Area clear!</td>
-              <td class="col-vi">Khu vực an toàn!</td>
-              <td class="col-id">Area aman!</td>
-              <td class="col-my">နေရာရှင်းပြီ!</td>
+              <td>周圍淨空！ <button type="button" class="speak-btn" data-lang="zh-TW" data-speech="周圍淨空！" aria-label="朗讀中文：周圍淨空！">🔊</button></td>
+              <td>Area clear! <button type="button" class="speak-btn" data-lang="en-US" data-speech="Area clear!" aria-label="Read English: Area clear!">🔊</button></td>
+              <td class="col-vi">Khu vực an toàn! <button type="button" class="speak-btn" data-lang="vi-VN" data-speech="Khu vực an toàn!" aria-label="朗讀越南語">🔊</button><span class="pronunciation">(khu vựk an twàn!)</span></td>
+              <td class="col-id">Area aman! <button type="button" class="speak-btn" data-lang="id-ID" data-speech="Area aman!" aria-label="朗讀印尼語">🔊</button><span class="pronunciation">(a-re-a a-man!)</span></td>
+              <td class="col-my">နေရာရှင်းပြီ! <button type="button" class="speak-btn" data-lang="my-MM" data-speech="နေရာရှင်းပြီ!" aria-label="朗讀緬甸語">🔊</button><span class="pronunciation">(nay-ya shin-bi!)</span></td>
             </tr>
             <tr>
               <td><strong>🛫 準備起飛</strong></td>
-              <td>我要起飛了！</td>
-              <td>Taking off!</td>
-              <td class="col-vi">Chuẩn bị cất cánh!</td>
-              <td class="col-id">Siap lepas landas!</td>
-              <td class="col-my">ပျံတက်မယ်!</td>
+              <td>我要起飛了！ <button type="button" class="speak-btn" data-lang="zh-TW" data-speech="我要起飛了！" aria-label="朗讀中文：我要起飛了！">🔊</button></td>
+              <td>Taking off! <button type="button" class="speak-btn" data-lang="en-US" data-speech="Taking off!" aria-label="Read English: Taking off!">🔊</button></td>
+              <td class="col-vi">Chuẩn bị cất cánh! <button type="button" class="speak-btn" data-lang="vi-VN" data-speech="Chuẩn bị cất cánh!" aria-label="朗讀越南語">🔊</button><span class="pronunciation">(chwan bi kất kánh!)</span></td>
+              <td class="col-id">Siap lepas landas! <button type="button" class="speak-btn" data-lang="id-ID" data-speech="Siap lepas landas!" aria-label="朗讀印尼語">🔊</button><span class="pronunciation">(si-ap le-pas lan-das!)</span></td>
+              <td class="col-my">ပျံတက်မယ်! <button type="button" class="speak-btn" data-lang="my-MM" data-speech="ပျံတက်မယ်!" aria-label="朗讀緬甸語">🔊</button><span class="pronunciation">(pyan-tet-me!)</span></td>
             </tr>
             <tr>
               <td><strong>🛬 準備降落</strong></td>
-              <td>我要降落了！</td>
-              <td>Landing!</td>
-              <td class="col-vi">Chuẩn bị hạ cánh!</td>
-              <td class="col-id">Siap mendarat!</td>
-              <td class="col-my">ဆင်းသက်မယ်!</td>
+              <td>我要降落了！ <button type="button" class="speak-btn" data-lang="zh-TW" data-speech="我要降落了！" aria-label="朗讀中文：我要降落了！">🔊</button></td>
+              <td>Landing! <button type="button" class="speak-btn" data-lang="en-US" data-speech="Landing!" aria-label="Read English: Landing!">🔊</button></td>
+              <td class="col-vi">Chuẩn bị hạ cánh! <button type="button" class="speak-btn" data-lang="vi-VN" data-speech="Chuẩn bị hạ cánh!" aria-label="朗讀越南語">🔊</button><span class="pronunciation">(chwan bi ha kánh!)</span></td>
+              <td class="col-id">Siap mendarat! <button type="button" class="speak-btn" data-lang="id-ID" data-speech="Siap mendarat!" aria-label="朗讀印尼語">🔊</button><span class="pronunciation">(si-ap men-da-rat!)</span></td>
+              <td class="col-my">ဆင်းသက်မယ်! <button type="button" class="speak-btn" data-lang="my-MM" data-speech="ဆင်းသက်မယ်!" aria-label="朗讀緬甸語">🔊</button><span class="pronunciation">(hsin-thet-me!)</span></td>
             </tr>
             <tr>
               <td><strong>🔋 電量過低</strong></td>
-              <td>電量不足，快降落！</td>
-              <td>Low battery, land now!</td>
-              <td class="col-vi">Pin yếu, hạ cánh ngay!</td>
-              <td class="col-id">Baterai lemah, mendarat!</td>
-              <td class="col-my">ဘက်ထရီနည်းပြီ ဆင်းပါ!</td>
+              <td>電量不足，快降落！ <button type="button" class="speak-btn" data-lang="zh-TW" data-speech="電量不足，快降落！" aria-label="朗讀中文：電量不足，快降落！">🔊</button></td>
+              <td>Low battery, land now! <button type="button" class="speak-btn" data-lang="en-US" data-speech="Low battery, land now!" aria-label="Read English: Low battery, land now!">🔊</button></td>
+              <td class="col-vi">Pin yếu, hạ cánh ngay! <button type="button" class="speak-btn" data-lang="vi-VN" data-speech="Pin yếu, hạ cánh ngay!" aria-label="朗讀越南語">🔊</button><span class="pronunciation">(pin yếu, ha kánh ngai!)</span></td>
+              <td class="col-id">Baterai lemah, mendarat! <button type="button" class="speak-btn" data-lang="id-ID" data-speech="Baterai lemah, mendarat!" aria-label="朗讀印尼語">🔊</button><span class="pronunciation">(ba-te-rai le-mah, men-da-rat!)</span></td>
+              <td class="col-my">ဘက်ထရီနည်းပြီ ဆင်းပါ! <button type="button" class="speak-btn" data-lang="my-MM" data-speech="ဘက်ထရီနည်းပြီ ဆင်းပါ!" aria-label="朗讀緬甸語">🔊</button><span class="pronunciation">(bet-ta-ri ne-bi, hsin-ba!)</span></td>
             </tr>
             <tr>
               <td><strong>🔌 中場補電</strong></td>
-              <td>關機去充電！</td>
-              <td>Power off &amp; charge!</td>
-              <td class="col-vi">Tắt máy và sạc pin!</td>
-              <td class="col-id">Matikan dan isi daya!</td>
-              <td class="col-my">စက်ပိတ်ပြီး အားသွင်းပါ!</td>
+              <td>關機去充電！ <button type="button" class="speak-btn" data-lang="zh-TW" data-speech="關機去充電！" aria-label="朗讀中文：關機去充電！">🔊</button></td>
+              <td>Power off &amp; charge! <button type="button" class="speak-btn" data-lang="en-US" data-speech="Power off and charge!" aria-label="Read English: Power off and charge!">🔊</button></td>
+              <td class="col-vi">Tắt máy và sạc pin! <button type="button" class="speak-btn" data-lang="vi-VN" data-speech="Tắt máy và sạc pin!" aria-label="朗讀越南語">🔊</button><span class="pronunciation">(tắt mái và sạk pin!)</span></td>
+              <td class="col-id">Matikan dan isi daya! <button type="button" class="speak-btn" data-lang="id-ID" data-speech="Matikan dan isi daya!" aria-label="朗讀印尼語">🔊</button><span class="pronunciation">(ma-ti-kan dan i-si da-ya!)</span></td>
+              <td class="col-my">စက်ပိတ်ပြီး အားသွင်းပါ! <button type="button" class="speak-btn" data-lang="my-MM" data-speech="စက်ပိတ်ပြီး အားသွင်းပါ!" aria-label="朗讀緬甸語">🔊</button><span class="pronunciation">(set-peit-bi ah-thwin-ba!)</span></td>
+            </tr>
+            <tr>
+              <td><strong>⚠️ 小心障礙</strong></td>
+              <td>小心前面 / 牆壁！ <button type="button" class="speak-btn" data-lang="zh-TW" data-speech="小心前面，注意牆壁！" aria-label="朗讀中文：小心前面，注意牆壁！">🔊</button></td>
+              <td>Watch out! Obstacle! <button type="button" class="speak-btn" data-lang="en-US" data-speech="Watch out! Obstacle!" aria-label="Read English: Watch out! Obstacle!">🔊</button></td>
+              <td class="col-vi">Cẩn thận chướng ngại vật! <button type="button" class="speak-btn" data-lang="vi-VN" data-speech="Cẩn thận chướng ngại vật!" aria-label="朗讀越南語">🔊</button><span class="pronunciation">(kẩn thận chướng ngai vật!)</span></td>
+              <td class="col-id">Hati-hati ada halangan! <button type="button" class="speak-btn" data-lang="id-ID" data-speech="Hati-hati ada halangan!" aria-label="朗讀印尼語">🔊</button><span class="pronunciation">(ha-ti ha-ti a-da ha-la-ngan!)</span></td>
+              <td class="col-my">ရှေ့မှာအတားအဆီးရှိတယ်! <button type="button" class="speak-btn" data-lang="my-MM" data-speech="ရှေ့မှာအတားအဆီးရှိတယ်!" aria-label="朗讀緬甸語">🔊</button><span class="pronunciation">(shay-hma a-ta-a-hsi shi-de!)</span></td>
             </tr>
           </tbody>
         </table>
