@@ -769,6 +769,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const hwStatus = document.getElementById('hw-status');
   const hwOutput = document.getElementById('hw-output');
   const hwCopyBtn = document.getElementById('hw-copy-btn');
+  const hwDownloadBtn = document.getElementById('hw-download-btn');
   const hwPrintBtn = document.getElementById('hw-print-btn');
 
   function getSelectedWeek() {
@@ -870,7 +871,7 @@ document.addEventListener('DOMContentLoaded', () => {
       hwOutput.textContent = reportText;
       hwOutput.removeAttribute('data-closing');
       hwOutput.hidden = false;
-      hwStatus.textContent = '✅ 已成功產生並儲存本週作業報告！（可點選下方按鈕複製或列印）';
+      hwStatus.textContent = '✅ 已成功產生並儲存本週作業報告！（可點選下方按鈕複製、下載 .md 或列印）';
     });
 
     hwCopyBtn.addEventListener('click', async () => {
@@ -886,7 +887,67 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    if (hwDownloadBtn) {
+      hwDownloadBtn.addEventListener('click', () => {
+        if (hwOutput.hidden || !hwOutput.textContent) {
+          hwStatus.textContent = 'ℹ️ 請先點選「產生並儲存本週作業單」再下載！';
+          return;
+        }
+        const weekKey = getSelectedWeek();
+        const groupId = (hwGroupInput.value || 'x').trim();
+        const filename = `drone_course_${weekKey}_group${groupId}.md`;
+        const blob = new Blob([hwOutput.textContent + '\n'], {
+          type: 'text/markdown;charset=utf-8',
+        });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        hwStatus.textContent = `📥 已下載 ${filename}！可直接上傳至 Google Classroom 或繳交給老師。`;
+      });
+    }
+
     hwPrintBtn.addEventListener('click', () => window.print());
+  }
+
+  // 11b. Multilingual Safety Commands Text-to-Speech (Web Speech API)
+  const speakBtns = document.querySelectorAll('.speak-btn');
+  const ttsStatus = document.getElementById('tts-status');
+  if (speakBtns.length > 0) {
+    speakBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.dataset.speech || '';
+        const lang = btn.dataset.lang || 'zh-TW';
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+          if (ttsStatus) {
+            ttsStatus.textContent = 'ℹ️ 目前瀏覽器不支援語音朗讀，請參考括號內的羅馬拼音發音提示。';
+          }
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = lang;
+        utterance.rate = 0.92;
+        const voices = window.speechSynthesis.getVoices();
+        const langPrefix = lang.split('-')[0].toLowerCase();
+        const matchedVoice =
+          voices.find((v) => v.lang.toLowerCase() === lang.toLowerCase()) ||
+          voices.find((v) => v.lang.toLowerCase().startsWith(langPrefix));
+        if (matchedVoice) {
+          utterance.voice = matchedVoice;
+        }
+        if (ttsStatus) {
+          ttsStatus.textContent = matchedVoice
+            ? `🔊 正在朗讀（${lang}）：${text}`
+            : `🔊 嘗試朗讀（${lang}）：${text}（若裝置未安裝該語言語音包，請參考括號內拼音）`;
+        }
+        window.speechSynthesis.speak(utterance);
+      });
+    });
   }
 
   // 12. Student Hands-On SOP Practice & Checklist Sync (Tab 2)

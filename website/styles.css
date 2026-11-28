@@ -1871,8 +1871,40 @@ body {
   }
 }
 
+/* Multilingual TTS button & pronunciation hints */
+.speak-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.25rem;
+  padding: 0.15rem 0.35rem;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 0.375rem;
+  background: var(--surface, transparent);
+  color: inherit;
+  font-size: 0.85em;
+  line-height: 1;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.speak-btn:hover,
+.speak-btn:focus-visible {
+  border-color: var(--primary, #2563eb);
+  transform: scale(1.08);
+}
+
+.pronunciation {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.8em;
+  color: var(--muted, #64748b);
+  font-style: italic;
+}
+
 @media print {
-  .site-header, .tab-nav-wrapper, .toolbar, .site-footer, .hero {
+  .site-header, .tab-nav-wrapper, .toolbar, .site-footer, .hero, .speak-btn, #tts-status {
     display: none !important;
   }
   .tab-panel[hidden] {
